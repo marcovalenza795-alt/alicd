@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Valentino</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #b30000; /* rosso intenso */
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }.container {
+  text-align: center;
+  max-width: 800px;
+  padding: 20px;
+  z-index: 2;
+}
+
+.phrase {
+  opacity: 0;
+  font-size: 2rem;
+  margin: 20px 0;
+  transition: opacity 1.5s ease;
+}
+
+.phrase.show {
+  opacity: 1;
+}
+
+.choices {
+  display: none;
+  margin-top: 40px;
+  justify-content: center;
+  gap: 60px;
+}
+
+.choice {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 3px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background: rgba(255, 192, 203, 0.7);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.choice:hover {
+  transform: scale(1.1);
+  background: rgba(255, 182, 193, 0.9);
+}
+
+.result {
+  display: none;
+  font-size: 2.2rem;
+  margin-top: 40px;
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Petali */
+.petal {
+  position: absolute;
+  top: -50px;
+  width: 20px;
+  height: 30px;
+  background: pink;
+  border-radius: 50% 50% 50% 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="phrase">Ciao amore,</div>
+    <div class="phrase">sarà il nostro primo San Valentino insieme,</div>
+    <div class="phrase">chi se lo sarebbe aspettato dalle conversazioni in un muretto,</div>
+    <div class="phrase">speriamo sia uno dei tanti,</div>
+    <div class="phrase">ci sarai Alice, scegli adeguatamente</div><div class="choices">
+  <div class="choice">Sì</div>
+  <div class="choice">Sì e sarò tua</div>
+</div>
+
+<div class="result">Hai scelto bene ❤️<br>Congratulazioni</div>
+
+  </div>  <script>
+    const phrases = document.querySelectorAll('.phrase');
+    const choices = document.querySelector('.choices');
+    const result = document.querySelector('.result');
+    const choiceButtons = document.querySelectorAll('.choice');
+
+    let index = 0;
+
+    function showPhrases() {
+      if (index < phrases.length) {
+        phrases[index].classList.add('show');
+        index++;
+        setTimeout(showPhrases, 2500);
+      } else {
+        setTimeout(() => {
+          choices.style.display = 'flex';
+        }, 1500);
+      }
+    }
+
+    showPhrases();
+
+    choiceButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        choices.style.display = 'none';
+        result.style.display = 'block';
+      });
+    });
+
+    /* Creazione petali */
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * window.innerWidth + 'px';
+      petal.style.animationDuration = 5 + Math.random() * 5 + 's';
+      petal.style.opacity = Math.random();
+      document.body.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, 10000);
+    }
+
+    setInterval(createPetal, 300);
+  </script></body>
+</html>
